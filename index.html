@@ -164,7 +164,7 @@ const PIN = '0101';
 const DAYS = ['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
 
 let state = load();
-let weekStart = mondayOf(new Date());
+let weekStart;
 let focusDate = null;
 
 function load() {
@@ -339,6 +339,7 @@ $('closeSheet').onclick = () => { $('sheet').hidden = true; };
 $('sheetBg').onclick = () => { $('sheet').hidden = true; };
 
 // Start
+weekStart = mondayOf(new Date());
 if (sessionStorage.getItem(AUTH) === '1') showApp();
 else updateDots();
 </script>
