@@ -23,13 +23,16 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0;touch-action:manip
 button:active{transform:scale(.93)}
 
 /* Bakgrund och partiklar */
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
-  background:linear-gradient(-45deg,#5b86e5,#36d1dc,#764ba2,#ff6a88,#f7971e,#5b86e5);
-  background-size:400% 400%;animation:shift 16s ease infinite}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite}
-.b1{width:320px;height:320px;background:#ffd3a5;top:-80px;left:-60px}
-.b2{width:280px;height:280px;background:#8fd3f4;bottom:-60px;right:-40px;animation-delay:-5s}
-.b3{width:220px;height:220px;background:#fbc2eb;top:40%;left:50%;animation-delay:-9s}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0b0d18}
+/* Gatan rör sig: fyra bilder (normal + spegelvänd) som glider ett varv i loop */
+.strip{position:absolute;left:0;bottom:0;display:flex;width:400vw;filter:blur(3px) saturate(115%);animation:drive 70s linear infinite}
+.strip .flip{transform:scaleX(-1)}
+.frame{width:100vw;height:auto;flex:none;display:block}
+/* Bilen står still: samma bild i ett eget lager, maskerad kring bilen */
+.car{position:absolute;left:0;bottom:0;-webkit-mask-image:radial-gradient(ellipse 50% 24% at 48% 68%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 24% at 48% 68%,#000 55%,transparent 100%)}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (min-aspect-ratio:1/1){.frame{height:100vh;object-fit:cover;object-position:center bottom}}
+@media (prefers-reduced-motion:reduce){.strip{animation:none}}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.1)}}
@@ -101,9 +104,9 @@ button:active{transform:scale(.93)}
 .empty{opacity:.8;font-size:14px;padding:4px 0 6px}
 
 /* Dagfönster (förstorat) */
-#dayModal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+#dayModal{position:fixed;top:0;left:0;right:0;height:100%;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:max(env(safe-area-inset-top),44px) 20px 20px}
 .dScrim{position:absolute;inset:0;background:rgba(10,10,30,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .25s ease}
-.dWin{position:relative;width:min(92vw,460px);max-height:82vh;overflow:auto;padding:20px 18px 18px;animation:grow .35s cubic-bezier(.2,.9,.3,1.15)}
+.dWin{position:relative;width:min(92vw,460px);max-height:calc(100% - 64px);overflow:auto;padding:20px 18px 18px;animation:grow .35s cubic-bezier(.2,.9,.3,1.15)}
 .dHead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
 .dHead b{font-size:20px;display:block}
 .dWin .ev{padding:11px 0}
@@ -144,7 +147,13 @@ button:active{transform:scale(.93)}
 </head>
 <body>
 
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="bg">
+  <div class="strip">
+    <img class="frame" src="bg.jpg" alt=""><img class="frame flip" src="bg.jpg" alt="">
+    <img class="frame" src="bg.jpg" alt=""><img class="frame flip" src="bg.jpg" alt="">
+  </div>
+  <img class="frame car" src="bg.jpg" alt="">
+</div>
 <canvas id="fx"></canvas>
 
 <section id="login" class="screen">
@@ -446,6 +455,7 @@ function openDay(k) {
   const title = new Date(k + 'T00:00').toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' });
   $('dTitle').textContent = title.charAt(0).toUpperCase() + title.slice(1);
   renderDayModal();
+  fitModal();
   $('dayModal').hidden = false;
   $('dInput').focus();
 }
@@ -469,6 +479,19 @@ $('dForm').onsubmit = e => {
 };
 $('dClose').onclick = closeDay;
 $('dScrim').onclick = closeDay;
+
+// Håll dagfönstret ovanför tangentbordet på iPhone
+function fitModal() {
+  const m = $('dayModal');
+  if (window.visualViewport) {
+    m.style.top = visualViewport.offsetTop + 'px';
+    m.style.height = visualViewport.height + 'px';
+  }
+}
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', fitModal);
+  visualViewport.addEventListener('scroll', fitModal);
+}
 
 /* ---------- Navigering ---------- */
 function shiftWeek(n) { weekStart = addDays(weekStart, n); render(); }
