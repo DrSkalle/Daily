@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dagbok">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,27 +11,33 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;touch-action:manipulation}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
   color:#fff;min-height:100vh;overflow-x:hidden;background:#1b1f3b;
   text-shadow:0 1px 3px rgba(0,0,0,.25);
+  -webkit-user-select:none;user-select:none;
 }
-button{font-family:inherit;color:#fff;cursor:pointer;border:0}
+input{-webkit-user-select:text;user-select:text}
+button{font-family:inherit;color:#fff;cursor:pointer;border:0;touch-action:manipulation;transition:transform .12s ease,background .2s}
+button:active{transform:scale(.93)}
 
-/* Skiftande bakgrund */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+/* Bakgrund och partiklar */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
   background:linear-gradient(-45deg,#5b86e5,#36d1dc,#764ba2,#ff6a88,#f7971e,#5b86e5);
   background-size:400% 400%;animation:shift 16s ease infinite}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite}
 .b1{width:320px;height:320px;background:#ffd3a5;top:-80px;left:-60px}
 .b2{width:280px;height:280px;background:#8fd3f4;bottom:-60px;right:-40px;animation-delay:-5s}
 .b3{width:220px;height:220px;background:#fbc2eb;top:40%;left:50%;animation-delay:-9s}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes grow{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* Glas */
 .glass{
@@ -59,9 +65,8 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
   height:70px;border-radius:50%;font-size:28px;
   border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:transform .1s,background .2s;
 }
-.keys button:active{transform:scale(.92);background:rgba(255,255,255,.4)}
+.keys button:active{transform:scale(.88);background:rgba(255,255,255,.45)}
 .keys .ghost{visibility:hidden}
 .shake{animation:shake .45s}
 
@@ -70,38 +75,45 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
 .top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
 .title{text-align:center;min-width:0}
 .title b{display:block;font-size:20px}
-.toolbar{display:flex;justify-content:center;gap:10px;margin:2px 0 4px}
+.toolbar{display:flex;justify-content:center;gap:10px;margin:12px 0}
 .pill{padding:8px 16px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
-.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 14px}
-.chip{
-  padding:8px 0 7px;border-radius:18px;background:rgba(255,255,255,.14);
-  display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;
+/* Veckopanelen: alla sju dagar syns */
+.week{padding:10px;display:grid;gap:7px}
+.row{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:60px;
+  padding:10px 14px;border-radius:18px;text-align:left;
+  background:rgba(255,255,255,.12);
 }
-.chip .n{font-size:17px;font-weight:700}
-.chip.today{background:rgba(255,255,255,.35)}
-.chip.sel{background:#fff;color:#2b3a72;text-shadow:none}
-.chip .d{width:5px;height:5px;border-radius:50%;background:#ffd166;margin-top:3px;visibility:hidden}
-.chip.has .d{visibility:visible}
+.row:active{transform:scale(.97)}
+.row.today{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+.rd{width:64px;flex:none;display:flex;flex-direction:column}
+.rd b{font-size:15px}
+.rd small{font-size:12px;opacity:.85}
+.rp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.rp i{font-style:normal;opacity:.7;font-size:13px}
+.count{background:rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;flex:none}
 
-#days{display:grid;gap:12px}
-.day{padding:14px 14px 12px;scroll-margin-top:20px}
-.day.today{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 10px 40px rgba(20,20,60,.25)}
-.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-.dh strong{font-size:17px}
-.dh .date{font-size:13px;opacity:.85;margin-left:6px}
-.count{background:rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+/* Ev-rader */
 .ev{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.25)}
 .ev .txt{flex:1;min-width:0;word-break:break-word;line-height:1.35}
 .x{background:none;font-size:20px;opacity:.75;padding:2px 6px}
-.add{display:flex;gap:8px;margin-top:8px}
-.add input{
-  flex:1;min-width:0;border-radius:14px;padding:11px 13px;font-size:16px;outline:none;
-  color:#fff;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
-}
-.add input::placeholder{color:rgba(255,255,255,.8)}
-.add button{width:44px;border-radius:14px;background:#fff;color:#2b3a72;font-size:24px;font-weight:600;text-shadow:none}
 .empty{opacity:.8;font-size:14px;padding:4px 0 6px}
+
+/* Dagfönster (förstorat) */
+#dayModal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.dScrim{position:absolute;inset:0;background:rgba(10,10,30,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .25s ease}
+.dWin{position:relative;width:min(92vw,460px);max-height:82vh;overflow:auto;padding:20px 18px 18px;animation:grow .35s cubic-bezier(.2,.9,.3,1.15)}
+.dHead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.dHead b{font-size:20px;display:block}
+.dWin .ev{padding:11px 0}
+.dForm{display:flex;gap:8px;margin-top:14px}
+.dForm input{
+  flex:1;min-width:0;border-radius:16px;padding:13px 14px;font-size:17px;outline:none;
+  color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);
+}
+.dForm input::placeholder{color:rgba(255,255,255,.8)}
+.dForm button{width:50px;border-radius:16px;background:#fff;color:#2b3a72;font-size:26px;font-weight:600;text-shadow:none}
 
 /* Kommande-bubbla */
 .bubble{
@@ -117,7 +129,7 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
 
 /* Kommande-ark */
 .wrap{position:fixed;inset:0;z-index:10}
-.scrim{position:absolute;inset:0;background:rgba(10,10,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.scrim{position:absolute;inset:0;background:rgba(10,10,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .25s ease}
 .sheet{
   position:absolute;left:0;right:0;bottom:0;max-width:680px;margin:0 auto;
   max-height:78vh;overflow:auto;border-radius:30px 30px 0 0;
@@ -133,6 +145,7 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
 <body>
 
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="fx"></canvas>
 
 <section id="login" class="screen">
   <div class="glass lock-card" id="lockCard">
@@ -154,8 +167,7 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
     <button class="pill" id="todayBtn">Idag</button>
     <button class="pill" id="lockBtn">Lås</button>
   </div>
-  <nav class="strip" id="strip"></nav>
-  <main id="days"></main>
+  <section class="glass week" id="week"></section>
 </div>
 
 <button class="glass bubble" id="bubble" hidden>Kommande <span class="badge" id="badge" hidden></span></button>
@@ -174,6 +186,21 @@ button{font-family:inherit;color:#fff;cursor:pointer;border:0}
       <button id="importBtn">Importera</button>
     </div>
     <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+</div>
+
+<div id="dayModal" hidden>
+  <div class="dScrim" id="dScrim"></div>
+  <div class="glass dWin">
+    <div class="dHead">
+      <div><b id="dTitle"></b><div class="sub" id="dSub"></div></div>
+      <button class="round" id="dClose" aria-label="Stäng">×</button>
+    </div>
+    <div id="dList"></div>
+    <form class="dForm" id="dForm">
+      <input id="dInput" placeholder="Skriv en händelse…" maxlength="140" autocomplete="off">
+      <button type="submit" aria-label="Lägg till">+</button>
+    </form>
   </div>
 </div>
 
@@ -218,8 +245,85 @@ let state = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
 let weekStart = mondayOf(new Date());
-let selected = todayKey();
-let focusKey = null;
+let openKey = null;
+
+/* ---------- Partiklar ---------- */
+const cv = $('fx');
+const cx = cv.getContext('2d');
+const parts = [];
+function sizeCanvas() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.floor(innerWidth * dpr);
+  cv.height = Math.floor(innerHeight * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeCanvas();
+window.addEventListener('resize', sizeCanvas);
+for (let i = 0; i < 60; i++) {
+  parts.push({
+    amb: true,
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    vx: (Math.random() - 0.5) * 0.2,
+    vy: -(Math.random() * 0.25 + 0.05),
+    r: Math.random() * 2.6 + 0.8,
+    a: Math.random() * 0.45 + 0.15
+  });
+}
+function burst(x, y) {
+  const hue = Math.random() * 360;
+  for (let i = 0; i < 16; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const sp = Math.random() * 2.6 + 0.8;
+    parts.push({
+      amb: false, x, y,
+      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+      r: Math.random() * 3 + 1.5,
+      life: 1, decay: 0.018 + Math.random() * 0.014,
+      h: hue + (Math.random() * 40 - 20)
+    });
+  }
+  if (parts.length > 400) parts.splice(0, parts.length - 400);
+}
+function frame() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.amb) {
+      if (p.y < -5) p.y = innerHeight + 5;
+      if (p.x < -5) p.x = innerWidth + 5;
+      if (p.x > innerWidth + 5) p.x = -5;
+      cx.fillStyle = `rgba(255,255,255,${p.a})`;
+    } else {
+      p.vx *= 0.95;
+      p.vy *= 0.95;
+      p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      cx.fillStyle = `hsla(${p.h},95%,78%,${p.life})`;
+    }
+    cx.beginPath();
+    cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    cx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('input')) return;
+  burst(e.clientX, e.clientY);
+}, { passive: true });
+
+/* ---------- Ingen zoom vid dubbelklick ---------- */
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTap < 330 && e.target.tagName !== 'INPUT') e.preventDefault();
+  lastTap = now;
+}, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
 
 /* ---------- Inloggning ---------- */
 let pin = '';
@@ -277,48 +381,28 @@ function render() {
   const days = [...Array(7)].map((_, i) => addDays(weekStart, i));
   const fmt = d => d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 
-  const counts = {};
-  state.events.forEach(e => { counts[e.date] = (counts[e.date] || 0) + 1; });
-  const weekCount = days.reduce((s, d) => s + (counts[iso(d)] || 0), 0);
+  const byDay = {};
+  state.events.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
+  Object.values(byDay).forEach(a => a.sort((x, y) => x.created - y.created));
+  const weekCount = days.reduce((s, d) => s + (byDay[iso(d)] || []).length, 0);
 
   $('weekNo').textContent = `Vecka ${isoWeek(weekStart)}`;
   $('range').textContent =
     `${fmt(weekStart)} – ${fmt(days[6])} ${days[6].getFullYear()}` +
     (weekCount ? ` · ${weekCount} händelser` : '');
 
-  $('strip').innerHTML = days.map((d, i) => {
+  $('week').innerHTML = days.map((d, i) => {
     const k = iso(d);
-    return `<button class="chip ${k === tk ? 'today' : ''} ${k === selected ? 'sel' : ''} ${counts[k] ? 'has' : ''}" data-go="${k}">
-      <span>${DAYS[i].slice(0, 3)}</span><span class="n">${d.getDate()}</span><i class="d"></i>
+    const evs = byDay[k] || [];
+    const preview = evs.length ? esc(evs[0].text) : '<i>Tom</i>';
+    return `<button class="row ${k === tk ? 'today' : ''}" data-day="${k}">
+      <span class="rd"><b>${DAYS[i].slice(0, 3)}</b><small>${d.getDate()} ${d.toLocaleDateString('sv-SE', { month: 'short' })}</small></span>
+      <span class="rp">${preview}${evs.length > 1 ? ` <i>+${evs.length - 1}</i>` : ''}</span>
+      ${evs.length ? `<span class="count">${evs.length}</span>` : ''}
     </button>`;
   }).join('');
 
-  $('days').innerHTML = days.map((d, i) => {
-    const k = iso(d);
-    const evs = state.events.filter(e => e.date === k).sort((a, b) => a.created - b.created);
-    return `<section class="glass day ${k === tk ? 'today' : ''}" id="d-${k}">
-      <div class="dh">
-        <div><strong>${DAYS[i]}</strong><span class="date">${fmt(d)}</span></div>
-        ${evs.length ? `<span class="count">${evs.length}</span>` : ''}
-      </div>
-      ${evs.map(e => `<div class="ev">
-          <span class="txt">${esc(e.text)}</span>
-          <button class="x" data-del="${e.id}" aria-label="Ta bort">×</button>
-        </div>`).join('')}
-      <form class="add" data-date="${k}">
-        <input name="t" placeholder="Lägg till…" maxlength="140" autocomplete="off">
-        <button type="submit" aria-label="Lägg till">+</button>
-      </form>
-    </section>`;
-  }).join('');
-
   renderUpcoming();
-
-  if (focusKey) {
-    const inp = document.querySelector(`form[data-date="${focusKey}"] input`);
-    if (inp) inp.focus();
-    focusKey = null;
-  }
 }
 
 function renderUpcoming() {
@@ -342,6 +426,50 @@ function renderUpcoming() {
     : '<p class="empty">Inga kommande händelser.</p>';
 }
 
+/* ---------- Dagfönster ---------- */
+function renderDayModal() {
+  if (!openKey) return;
+  const evs = state.events
+    .filter(e => e.date === openKey)
+    .sort((a, b) => a.created - b.created);
+  $('dList').innerHTML = evs.length
+    ? evs.map(e => `<div class="ev">
+        <span class="txt">${esc(e.text)}</span>
+        <button class="x" data-del="${e.id}" aria-label="Ta bort">×</button>
+      </div>`).join('')
+    : '<p class="empty">Inga händelser än. Skriv något nedan.</p>';
+  $('dSub').textContent = `${evs.length} ${evs.length === 1 ? 'händelse' : 'händelser'}`;
+}
+
+function openDay(k) {
+  openKey = k;
+  const title = new Date(k + 'T00:00').toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('dTitle').textContent = title.charAt(0).toUpperCase() + title.slice(1);
+  renderDayModal();
+  $('dayModal').hidden = false;
+  $('dInput').focus();
+}
+
+function closeDay() {
+  $('dInput').blur();
+  $('dayModal').hidden = true;
+  openKey = null;
+}
+
+$('dForm').onsubmit = e => {
+  e.preventDefault();
+  const text = $('dInput').value.trim();
+  if (!text || !openKey) return;
+  state.events.push({ id: uid(), date: openKey, text, created: Date.now() });
+  save();
+  $('dInput').value = '';
+  renderDayModal();
+  render();
+  $('dInput').focus();
+};
+$('dClose').onclick = closeDay;
+$('dScrim').onclick = closeDay;
+
 /* ---------- Navigering ---------- */
 function shiftWeek(n) { weekStart = addDays(weekStart, n); render(); }
 
@@ -349,13 +477,13 @@ $('prev').onclick = () => shiftWeek(-7);
 $('next').onclick = () => shiftWeek(7);
 $('todayBtn').onclick = () => {
   weekStart = mondayOf(new Date());
-  selected = todayKey();
   render();
 };
 $('lockBtn').onclick = () => { sessionStorage.removeItem(AUTH); location.reload(); };
 
 document.addEventListener('keydown', e => {
-  if ($('app').hidden || !$('sheet').hidden) return;
+  if (e.key === 'Escape' && !$('dayModal').hidden) { closeDay(); return; }
+  if ($('app').hidden || !$('sheet').hidden || !$('dayModal').hidden) return;
   if (e.target.tagName === 'INPUT') return;
   if (e.key === 'ArrowLeft') shiftWeek(-7);
   if (e.key === 'ArrowRight') shiftWeek(7);
@@ -375,19 +503,6 @@ $('app').addEventListener('touchend', e => {
 }, { passive: true });
 
 /* ---------- Händelser ---------- */
-document.addEventListener('submit', e => {
-  const f = e.target;
-  if (!f.matches('form.add')) return;
-  e.preventDefault();
-  const text = f.t.value.trim();
-  if (!text) return;
-  state.events.push({ id: uid(), date: f.dataset.date, text, created: Date.now() });
-  save();
-  selected = f.dataset.date;
-  focusKey = f.dataset.date;
-  render();
-});
-
 document.addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
   if (del) {
@@ -395,15 +510,11 @@ document.addEventListener('click', e => {
     state.events = state.events.filter(x => x.id !== del.dataset.del);
     save();
     render();
+    renderDayModal();
     return;
   }
-  const go = e.target.closest('[data-go]');
-  if (go) {
-    selected = go.dataset.go;
-    render();
-    const el = $('d-' + selected);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  const row = e.target.closest('[data-day]');
+  if (row) openDay(row.dataset.day);
 });
 
 /* ---------- Kommande-ark + backup ---------- */
