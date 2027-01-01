@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dagbok">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,164 +14,175 @@
 html,body{margin:0;min-height:100%}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
-  color:#fff;
-  text-shadow:0 1px 2px rgba(0,0,0,.25);
-  min-height:100vh;
-  background:linear-gradient(-45deg,#5b86e5,#36d1dc,#764ba2,#ff6a88,#5b86e5);
-  background-size:400% 400%;
-  animation:shift 20s ease infinite;
+  color:#fff;min-height:100vh;overflow-x:hidden;background:#1b1f3b;
+  text-shadow:0 1px 3px rgba(0,0,0,.25);
 }
+button{font-family:inherit;color:#fff;cursor:pointer;border:0}
+
+/* Skiftande bakgrund */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(-45deg,#5b86e5,#36d1dc,#764ba2,#ff6a88,#f7971e,#5b86e5);
+  background-size:400% 400%;animation:shift 16s ease infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 14s ease-in-out infinite}
+.b1{width:320px;height:320px;background:#ffd3a5;top:-80px;left:-60px}
+.b2{width:280px;height:280px;background:#8fd3f4;bottom:-60px;right:-40px;animation-delay:-5s}
+.b3{width:220px;height:220px;background:#fbc2eb;top:40%;left:50%;animation-delay:-9s}
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 
 /* Glas */
 .glass{
-  background:rgba(255,255,255,.18);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  backdrop-filter:blur(24px) saturate(180%);
-  border:1px solid rgba(255,255,255,.35);
-  box-shadow:0 8px 32px rgba(31,38,135,.2), inset 0 1px 0 rgba(255,255,255,.4);
-  border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.10));
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 10px 40px rgba(20,20,60,.25),inset 0 1px 0 rgba(255,255,255,.5);
+  border-radius:26px;
 }
 .sub{font-size:13px;opacity:.85}
+.round{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.25);font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
 
 /* Inloggning */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-card{width:100%;max-width:340px;padding:32px 24px;text-align:center}
-.login-card h1{margin:0;font-size:26px}
-.hint{margin:6px 0 0;opacity:.85;font-size:15px;min-height:20px}
-.shake{animation:shake .45s}
-.dots{display:flex;gap:14px;justify-content:center;margin-top:18px}
-.dots span{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;opacity:.6}
-.dots span.on{background:#fff;opacity:1}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-card{width:100%;max-width:340px;padding:30px 24px;text-align:center;animation:pop .4s ease}
+.lock-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px}
+.lock-card h1{margin:0;font-size:26px;font-weight:700}
+.hint{margin:6px 0 0;min-height:20px;font-size:15px}
+.dots{display:flex;gap:16px;justify-content:center;margin-top:18px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;transition:transform .2s,background .2s}
+.dots i.on{background:#fff;transform:scale(1.15)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
 .keys button{
-  height:68px;border-radius:50%;font-size:26px;color:#fff;cursor:pointer;
-  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  height:70px;border-radius:50%;font-size:28px;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .1s,background .2s;
 }
-.keys .empty{visibility:hidden}
+.keys button:active{transform:scale(.92);background:rgba(255,255,255,.4)}
+.keys .ghost{visibility:hidden}
+.shake{animation:shake .45s}
 
 /* App */
-#app{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 120px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px}
-.title{text-align:center}
-.title .big{font-size:20px;font-weight:700}
-.icon{
-  width:40px;height:40px;border-radius:50%;border:0;color:#fff;cursor:pointer;
-  background:rgba(255,255,255,.25);font-size:24px;line-height:1;
+#app{max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom));animation:pop .35s ease}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.title{text-align:center;min-width:0}
+.title b{display:block;font-size:20px}
+.toolbar{display:flex;justify-content:center;gap:10px;margin:2px 0 4px}
+.pill{padding:8px 16px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 14px}
+.chip{
+  padding:8px 0 7px;border-radius:18px;background:rgba(255,255,255,.14);
+  display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;
 }
-.toolbar{display:flex;justify-content:center;margin:14px 0}
-.pill{
-  padding:8px 18px;border-radius:999px;color:#fff;font-size:14px;cursor:pointer;
-  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-}
-#week{display:grid;gap:12px}
-.day{padding:14px}
-.day.today{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 8px 32px rgba(31,38,135,.2)}
-.day-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.day-head .date{opacity:.85;font-size:14px;margin-left:6px}
-.count{background:rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
-.ev{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.25)}
-.ev .txt{flex:1;min-width:0;word-break:break-word}
-.x{background:none;border:0;color:#fff;opacity:.75;font-size:20px;cursor:pointer;padding:0 4px}
-.add{display:flex;gap:8px;margin-top:6px}
+.chip .n{font-size:17px;font-weight:700}
+.chip.today{background:rgba(255,255,255,.35)}
+.chip.sel{background:#fff;color:#2b3a72;text-shadow:none}
+.chip .d{width:5px;height:5px;border-radius:50%;background:#ffd166;margin-top:3px;visibility:hidden}
+.chip.has .d{visibility:visible}
+
+#days{display:grid;gap:12px}
+.day{padding:14px 14px 12px;scroll-margin-top:20px}
+.day.today{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 10px 40px rgba(20,20,60,.25)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.dh strong{font-size:17px}
+.dh .date{font-size:13px;opacity:.85;margin-left:6px}
+.count{background:rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.ev{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.25)}
+.ev .txt{flex:1;min-width:0;word-break:break-word;line-height:1.35}
+.x{background:none;font-size:20px;opacity:.75;padding:2px 6px}
+.add{display:flex;gap:8px;margin-top:8px}
 .add input{
-  flex:1;min-width:0;border-radius:12px;padding:10px 12px;font-size:16px;outline:none;
-  color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.2);
+  flex:1;min-width:0;border-radius:14px;padding:11px 13px;font-size:16px;outline:none;
+  color:#fff;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
 }
 .add input::placeholder{color:rgba(255,255,255,.8)}
-.add button{
-  width:42px;border-radius:12px;border:0;background:rgba(255,255,255,.85);
-  color:#333;font-size:22px;font-weight:600;cursor:pointer;
-}
+.add button{width:44px;border-radius:14px;background:#fff;color:#2b3a72;font-size:24px;font-weight:600;text-shadow:none}
+.empty{opacity:.8;font-size:14px;padding:4px 0 6px}
 
 /* Kommande-bubbla */
 .bubble{
-  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
-  padding:12px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;
-  border:0;cursor:pointer;display:flex;align-items:center;gap:8px;z-index:5;
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;
+  border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px;
+  display:flex;align-items:center;gap:8px;animation:pop .4s ease;
 }
 .badge{
-  background:#ff3b30;color:#fff;min-width:22px;height:22px;border-radius:11px;
-  display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px;
-  text-shadow:none;
+  min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#ff3b30;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;
+  text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.25);
 }
 
 /* Kommande-ark */
-.sheet-wrap{position:fixed;inset:0;z-index:10}
-.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.wrap{position:fixed;inset:0;z-index:10}
+.scrim{position:absolute;inset:0;background:rgba(10,10,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sheet{
-  position:absolute;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;
-  border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
-  max-width:640px;margin:0 auto;
+  position:absolute;left:0;right:0;bottom:0;max-width:680px;margin:0 auto;
+  max-height:78vh;overflow:auto;border-radius:30px 30px 0 0;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1);
 }
+.grip{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.6);margin:0 auto 10px}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.sheet-head h2{margin:0;font-size:20px}
+.sheet-head h2{margin:0;font-size:21px}
+.tools{display:flex;gap:8px;margin-top:16px}
+.tools button{flex:1;padding:12px;border-radius:14px;font-size:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
 
-<!-- Inloggning -->
-<div id="login">
-  <div class="glass login-card">
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<section id="login" class="screen">
+  <div class="glass lock-card" id="lockCard">
+    <div class="lock-icon">🔒</div>
     <h1>Dagbok</h1>
     <p class="hint" id="hint">Ange din kod</p>
-    <div class="dots"><span></span><span></span><span></span><span></span></div>
-    <div class="keys">
-      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-      <span class="empty"></span><button data-k="0">0</button><button id="bksp">⌫</button>
-    </div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="keys" id="keys"></div>
   </div>
-</div>
+</section>
 
-<!-- Huvudvy -->
 <div id="app" hidden>
   <header class="glass top">
-    <button class="icon" id="prev" aria-label="Föregående vecka">‹</button>
-    <div class="title">
-      <div class="big" id="weekLabel"></div>
-      <div class="sub" id="rangeLabel"></div>
-    </div>
-    <button class="icon" id="next" aria-label="Nästa vecka">›</button>
+    <button class="round" id="prev" aria-label="Föregående vecka">‹</button>
+    <div class="title"><b id="weekNo"></b><span class="sub" id="range"></span></div>
+    <button class="round" id="next" aria-label="Nästa vecka">›</button>
   </header>
-  <div class="toolbar"><button class="pill" id="todayBtn">Idag</button></div>
-  <main id="week"></main>
+  <div class="toolbar">
+    <button class="pill" id="todayBtn">Idag</button>
+    <button class="pill" id="lockBtn">Lås</button>
+  </div>
+  <nav class="strip" id="strip"></nav>
+  <main id="days"></main>
 </div>
 
-<button class="glass bubble" id="kommandeBtn" hidden>
-  Kommande <span class="badge" id="badge" hidden>0</span>
-</button>
+<button class="glass bubble" id="bubble" hidden>Kommande <span class="badge" id="badge" hidden></span></button>
 
-<div class="sheet-wrap" id="sheet" hidden>
-  <div class="backdrop" id="sheetBg"></div>
+<div class="wrap" id="sheet" hidden>
+  <div class="scrim" id="scrim"></div>
   <div class="glass sheet">
+    <div class="grip"></div>
     <div class="sheet-head">
       <h2>Kommande</h2>
-      <button class="icon" id="closeSheet" aria-label="Stäng">×</button>
+      <button class="round" id="closeSheet" aria-label="Stäng">×</button>
     </div>
-    <div id="upcomingList"></div>
+    <div id="upList"></div>
+    <div class="tools">
+      <button id="exportBtn">Exportera</button>
+      <button id="importBtn">Importera</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json" hidden>
   </div>
 </div>
 
 <script>
-const KEY = 'dagbok-v2';
+const KEY = 'dagbok-v3';
+const OLD_KEY = 'dagbok-v2';
 const AUTH = 'dagbok-auth';
 const PIN = '0101';
 const DAYS = ['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
-
-let state = load();
-let weekStart;
-let focusDate = null;
-
-function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { events: [] }; }
-  catch { return { events: [] }; }
-}
-function persist() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
@@ -181,11 +192,11 @@ const mondayOf = d => {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   return addDays(x, -((x.getDay() + 6) % 7));
 };
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = () => iso(new Date());
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// ISO-veckonummer (vecka börjar på måndag, vecka 1 innehåller första torsdagen)
+// ISO-veckonummer (måndag först)
 function isoWeek(d) {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
   const day = t.getUTCDay() || 7;
@@ -194,22 +205,100 @@ function isoWeek(d) {
   return Math.ceil(((t - y0) / 86400000 + 1) / 7);
 }
 
-function renderWeek() {
-  const days = [...Array(7)].map((_, i) => addDays(weekStart, i));
-  const end = days[6];
-  const fmt = d => d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
+function load() {
+  for (const k of [KEY, OLD_KEY]) {
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (s && Array.isArray(s.events)) return s;
+    } catch (e) {}
+  }
+  return { events: [] };
+}
+let state = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+let weekStart = mondayOf(new Date());
+let selected = todayKey();
+let focusKey = null;
+
+/* ---------- Inloggning ---------- */
+let pin = '';
+function paintDots() {
+  document.querySelectorAll('#dots i').forEach((s, i) => s.classList.toggle('on', i < pin.length));
+}
+function press(d) {
+  if (pin.length >= 4) return;
+  pin += d;
+  paintDots();
+  if (pin.length === 4) checkPin();
+}
+function backspace() { pin = pin.slice(0, -1); paintDots(); }
+function checkPin() {
+  if (pin === PIN) {
+    sessionStorage.setItem(AUTH, '1');
+    showApp();
+    return;
+  }
+  $('lockCard').classList.add('shake');
+  $('hint').textContent = 'Fel kod';
+  setTimeout(() => {
+    pin = '';
+    paintDots();
+    $('lockCard').classList.remove('shake');
+    $('hint').textContent = 'Ange din kod';
+  }, 500);
+}
+[1,2,3,4,5,6,7,8,9,'','0','⌫'].forEach(k => {
+  if (k === '') {
+    $('keys').insertAdjacentHTML('beforeend', '<span class="ghost"></span>');
+    return;
+  }
+  const b = document.createElement('button');
+  b.textContent = k;
+  b.onclick = () => (k === '⌫' ? backspace() : press(String(k)));
+  $('keys').appendChild(b);
+});
+document.addEventListener('keydown', e => {
+  if ($('login').hidden) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') backspace();
+});
+
+/* ---------- Vy ---------- */
+function showApp() {
+  $('login').hidden = true;
+  $('app').hidden = false;
+  $('bubble').hidden = false;
+  render();
+}
+
+function render() {
   const tk = todayKey();
-  let weekCount = 0;
+  const days = [...Array(7)].map((_, i) => addDays(weekStart, i));
+  const fmt = d => d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 
-  $('weekLabel').textContent = `Vecka ${isoWeek(weekStart)}`;
+  const counts = {};
+  state.events.forEach(e => { counts[e.date] = (counts[e.date] || 0) + 1; });
+  const weekCount = days.reduce((s, d) => s + (counts[iso(d)] || 0), 0);
 
-  $('week').innerHTML = days.map((d, i) => {
+  $('weekNo').textContent = `Vecka ${isoWeek(weekStart)}`;
+  $('range').textContent =
+    `${fmt(weekStart)} – ${fmt(days[6])} ${days[6].getFullYear()}` +
+    (weekCount ? ` · ${weekCount} händelser` : '');
+
+  $('strip').innerHTML = days.map((d, i) => {
+    const k = iso(d);
+    return `<button class="chip ${k === tk ? 'today' : ''} ${k === selected ? 'sel' : ''} ${counts[k] ? 'has' : ''}" data-go="${k}">
+      <span>${DAYS[i].slice(0, 3)}</span><span class="n">${d.getDate()}</span><i class="d"></i>
+    </button>`;
+  }).join('');
+
+  $('days').innerHTML = days.map((d, i) => {
     const k = iso(d);
     const evs = state.events.filter(e => e.date === k).sort((a, b) => a.created - b.created);
-    weekCount += evs.length;
-    return `<section class="glass day ${k === tk ? 'today' : ''}">
-      <div class="day-head">
-        <div><strong>${DAYS[i]}</strong><span class="date">${d.getDate()} ${d.toLocaleDateString('sv-SE', { month: 'short' })}</span></div>
+    return `<section class="glass day ${k === tk ? 'today' : ''}" id="d-${k}">
+      <div class="dh">
+        <div><strong>${DAYS[i]}</strong><span class="date">${fmt(d)}</span></div>
         ${evs.length ? `<span class="count">${evs.length}</span>` : ''}
       </div>
       ${evs.map(e => `<div class="ev">
@@ -217,14 +306,19 @@ function renderWeek() {
           <button class="x" data-del="${e.id}" aria-label="Ta bort">×</button>
         </div>`).join('')}
       <form class="add" data-date="${k}">
-        <input name="t" placeholder="Lägg till…" maxlength="120" autocomplete="off">
+        <input name="t" placeholder="Lägg till…" maxlength="140" autocomplete="off">
         <button type="submit" aria-label="Lägg till">+</button>
       </form>
     </section>`;
   }).join('');
 
-  $('rangeLabel').textContent =
-    `${fmt(weekStart)} – ${fmt(end)} ${end.getFullYear()}` + (weekCount ? ` · ${weekCount} händelser` : '');
+  renderUpcoming();
+
+  if (focusKey) {
+    const inp = document.querySelector(`form[data-date="${focusKey}"] input`);
+    if (inp) inp.focus();
+    focusKey = null;
+  }
 }
 
 function renderUpcoming() {
@@ -237,82 +331,50 @@ function renderUpcoming() {
   badge.textContent = up.length;
   badge.hidden = up.length === 0;
 
-  $('upcomingList').innerHTML = up.length
+  $('upList').innerHTML = up.length
     ? up.map(e => {
-        const d = new Date(e.date + 'T00:00');
-        const label = d.toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
+        const label = new Date(e.date + 'T00:00').toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
         return `<div class="ev">
           <span class="txt"><span class="sub">${label}</span><br>${esc(e.text)}</span>
           <button class="x" data-del="${e.id}" aria-label="Ta bort">×</button>
         </div>`;
       }).join('')
-    : '<p class="sub">Inga kommande händelser.</p>';
+    : '<p class="empty">Inga kommande händelser.</p>';
 }
 
-function render() {
-  renderWeek();
-  renderUpcoming();
-  if (focusDate) {
-    const inp = document.querySelector(`form[data-date="${focusDate}"] input`);
-    if (inp) inp.focus();
-    focusDate = null;
-  }
-}
+/* ---------- Navigering ---------- */
+function shiftWeek(n) { weekStart = addDays(weekStart, n); render(); }
 
-function showApp() {
-  $('login').hidden = true;
-  $('app').hidden = false;
-  $('kommandeBtn').hidden = false;
+$('prev').onclick = () => shiftWeek(-7);
+$('next').onclick = () => shiftWeek(7);
+$('todayBtn').onclick = () => {
+  weekStart = mondayOf(new Date());
+  selected = todayKey();
   render();
-}
+};
+$('lockBtn').onclick = () => { sessionStorage.removeItem(AUTH); location.reload(); };
 
-// Inloggning
-let pin = '';
-function updateDots() {
-  document.querySelectorAll('.dots span').forEach((s, i) => s.classList.toggle('on', i < pin.length));
-}
-function checkPin() {
-  if (pin === PIN) {
-    sessionStorage.setItem(AUTH, '1');
-    showApp();
-    return;
-  }
-  const card = document.querySelector('#login .glass');
-  card.classList.add('shake');
-  $('hint').textContent = 'Fel kod';
-  setTimeout(() => {
-    pin = '';
-    updateDots();
-    card.classList.remove('shake');
-    $('hint').textContent = 'Ange din kod';
-  }, 500);
-}
-document.querySelectorAll('.keys button[data-k]').forEach(b => {
-  b.onclick = () => {
-    if (pin.length < 4) {
-      pin += b.dataset.k;
-      updateDots();
-      if (pin.length === 4) checkPin();
-    }
-  };
+document.addEventListener('keydown', e => {
+  if ($('app').hidden || !$('sheet').hidden) return;
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') shiftWeek(-7);
+  if (e.key === 'ArrowRight') shiftWeek(7);
 });
-$('bksp').onclick = () => { pin = pin.slice(0, -1); updateDots(); };
 
-// Veckonavigering
-$('prev').onclick = () => { weekStart = addDays(weekStart, -7); render(); };
-$('next').onclick = () => { weekStart = addDays(weekStart, 7); render(); };
-$('todayBtn').onclick = () => { weekStart = mondayOf(new Date()); render(); };
-
-let touchX = null;
-$('week').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-$('week').addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  touchX = null;
-  if (Math.abs(dx) > 60) (dx < 0 ? $('next') : $('prev')).click();
+let sx = null, sy = null;
+$('app').addEventListener('touchstart', e => {
+  sx = e.touches[0].clientX;
+  sy = e.touches[0].clientY;
+}, { passive: true });
+$('app').addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  sx = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) shiftWeek(dx < 0 ? 7 : -7);
 }, { passive: true });
 
-// Händelser
+/* ---------- Händelser ---------- */
 document.addEventListener('submit', e => {
   const f = e.target;
   if (!f.matches('form.add')) return;
@@ -320,28 +382,63 @@ document.addEventListener('submit', e => {
   const text = f.t.value.trim();
   if (!text) return;
   state.events.push({ id: uid(), date: f.dataset.date, text, created: Date.now() });
-  persist();
-  focusDate = f.dataset.date;
+  save();
+  selected = f.dataset.date;
+  focusKey = f.dataset.date;
   render();
 });
 
 document.addEventListener('click', e => {
   const del = e.target.closest('[data-del]');
-  if (!del) return;
-  state.events = state.events.filter(x => x.id !== del.dataset.del);
-  persist();
-  render();
+  if (del) {
+    if (!confirm('Ta bort händelsen?')) return;
+    state.events = state.events.filter(x => x.id !== del.dataset.del);
+    save();
+    render();
+    return;
+  }
+  const go = e.target.closest('[data-go]');
+  if (go) {
+    selected = go.dataset.go;
+    render();
+    const el = $('d-' + selected);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 });
 
-// Kommande-ark
-$('kommandeBtn').onclick = () => { renderUpcoming(); $('sheet').hidden = false; };
+/* ---------- Kommande-ark + backup ---------- */
+$('bubble').onclick = () => { renderUpcoming(); $('sheet').hidden = false; };
 $('closeSheet').onclick = () => { $('sheet').hidden = true; };
-$('sheetBg').onclick = () => { $('sheet').hidden = true; };
+$('scrim').onclick = () => { $('sheet').hidden = true; };
 
-// Start
-weekStart = mondayOf(new Date());
+$('exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `dagbok-${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const s = JSON.parse(await f.text());
+    if (!Array.isArray(s.events)) throw new Error('bad');
+    state = s;
+    save();
+    render();
+    alert('Import klar');
+  } catch {
+    alert('Kunde inte läsa filen');
+  }
+  e.target.value = '';
+};
+
+/* ---------- Start ---------- */
 if (sessionStorage.getItem(AUTH) === '1') showApp();
-else updateDots();
 </script>
 </body>
 </html>
